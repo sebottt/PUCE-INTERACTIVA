@@ -1,0 +1,30 @@
+# Dependencias y compilación
+node_modules/
+dist/
+*.local
+
+# Pruebas
+coverage/
+test-results/
+playwright-report/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Blender: copias automáticas al guardar
+*.blend1
+*.blend2
+
+# Office: archivos temporales de documentos abiertos
+~$*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
