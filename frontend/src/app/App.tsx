@@ -22,7 +22,14 @@ function useMedirBarra() {
   useLayoutEffect(() => {
     const elemento = barra.current
     if (!elemento) return
-    const medir = () => usePanel.setState({ arriba: elemento.getBoundingClientRect().bottom })
+    const medir = () => {
+      // La barra misma ocupa todo el ancho pero no se ve: cuentan la marca y el buscador.
+      const piezas = [...elemento.children].map((pieza) => pieza.getBoundingClientRect())
+      usePanel.setState({
+        arriba: elemento.getBoundingClientRect().bottom,
+        arribaDerecha: Math.max(0, ...piezas.map((pieza) => pieza.right)),
+      })
+    }
     medir()
     const observador = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(medir)
     observador?.observe(elemento)

@@ -11,11 +11,10 @@
   gap: 10px;
   height: 52px;
   padding: 0 6px 0 16px;
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-panel);
-  background: var(--vidrio-fuerte);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
   color: var(--color-accion);
 }
 
@@ -68,11 +67,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px;
-  border: 1px solid rgb(255 255 255 / 0.8);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-panel);
-  background: var(--vidrio-fuerte);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
   animation: aparecer 0.18s ease-out both;
 }
 

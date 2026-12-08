@@ -22,7 +22,7 @@ const trazos = {
     </>
   ),
   lista: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
-  atras: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  atras: <path d="m15 6-6 6 6 6" />,
   siguiente: <path d="m9 6 6 6-6 6" />,
   reloj: (
     <>
@@ -48,6 +48,17 @@ const trazos = {
       <path d="M14 3.5V8h4.5M9 13h6M9 16.5h4" />
     </>
   ),
+  edificio: (
+    <path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 16 5v15.5M16 9.5h2.5A1.5 1.5 0 0 1 20 11v9.5M3 20.5h18M8.5 7.5h1M11.5 7.5h1M8.5 11h1M11.5 11h1M8.5 14.5h1M11.5 14.5h1" />
+  ),
+  comida: <path d="M7 3.5v6a2 2 0 0 0 4 0v-6M9 11.5v9M17 20.5v-17c-2 1.5-3 4-3 7.5h3" />,
+  parqueo: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M10 16.5v-9h3a2.5 2.5 0 0 1 0 5h-3" />
+    </>
+  ),
+  exterior: <path d="M12 20.5v-4.5M12 3.5 6.5 10.5h3L6 16h12l-3.5-5.5h3z" />,
   persona: (
     <>
       <circle cx="12" cy="8" r="3.5" />

@@ -5,9 +5,11 @@ import { Box3, PerspectiveCamera, Vector3 } from 'three'
 import {
   configurarControles,
   encuadrarCampus,
+  LIMITES_CAMARA,
   moverConTeclado,
   nivelDeDetalle,
   PASOS,
+  polarMaximoPara,
   restablecerVista,
 } from './camara'
 
@@ -96,6 +98,37 @@ describe('límite de desplazamiento', () => {
     expect([objetivo.x, objetivo.y, objetivo.z].every(Number.isFinite)).toBe(true)
     const { x, y, z } = camara.position
     expect([x, y, z].every(Number.isFinite)).toBe(true)
+    controles.disconnect()
+  })
+})
+
+describe('altura mínima de la cámara', () => {
+  it('de lejos deja inclinar hasta el máximo; de cerca obliga a mirar más desde arriba', () => {
+    expect(polarMaximoPara(500)).toBe(LIMITES_CAMARA.polarMaximo)
+    const cerca = polarMaximoPara(LIMITES_CAMARA.distanciaMinima)
+    expect(cerca).toBeLessThan(LIMITES_CAMARA.polarMaximo)
+    expect(LIMITES_CAMARA.distanciaMinima * Math.cos(cerca)).toBeCloseTo(
+      LIMITES_CAMARA.alturaMinima,
+    )
+  })
+
+  it('con una distancia inválida mira desde arriba', () => {
+    expect(polarMaximoPara(Number.NaN)).toBe(0)
+    expect(polarMaximoPara(0)).toBe(0)
+  })
+
+  // Reproduce la cámara metida en un techo: inclinada al máximo y acercada con la rueda.
+  it('al acercarse inclinada, la cámara sube y no entra a los edificios', async () => {
+    CameraControlsImpl.install({ THREE })
+    const camara = new PerspectiveCamera(35, 16 / 9, 1, 3000)
+    const controles = new CameraControlsImpl(camara, document.createElement('div'))
+    configurarControles(controles)
+    await controles.rotatePolarTo(LIMITES_CAMARA.polarMaximo, false)
+    await controles.dollyTo(LIMITES_CAMARA.distanciaMinima, false)
+
+    for (let i = 0; i < 600; i++) controles.update(1 / 60)
+
+    expect(camara.position.y).toBeGreaterThanOrEqual(LIMITES_CAMARA.alturaMinima - 0.1)
     controles.disconnect()
   })
 })

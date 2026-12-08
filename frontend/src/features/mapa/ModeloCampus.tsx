@@ -3,6 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import { Box3, Mesh, MeshStandardMaterial, Object3D } from 'three'
 import { MODELO_CAMPUS_URL, NUCLEO_ACADEMICO } from './camara'
 import { BosqueEntorno } from './BosqueEntorno'
+import { CrecimientoEdificios } from './CrecimientoEdificios'
 import { ProyectorEtiquetas, type Etiqueta, type NodosEtiquetas } from './EtiquetasLugares'
 import { MATERIALES_CAMPUS } from './materiales'
 import { SeleccionLugares } from './SeleccionLugares'
@@ -73,6 +74,7 @@ export function ModeloCampus({ alCargar, nodosEtiquetas, alUbicarEtiquetas }: Pr
       <BosqueEntorno escena={scene} terreno={cajas.terreno} />
       <ProyectorEtiquetas escena={scene} nodos={nodosEtiquetas} alUbicar={alUbicarEtiquetas} />
       <SeleccionLugares escena={scene} />
+      <CrecimientoEdificios escena={scene} nucleo={cajas.nucleo} />
     </>
   )
 }

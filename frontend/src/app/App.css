@@ -24,12 +24,11 @@
   display: inline-flex;
   /* Zona de respeto del manual: al menos 1x (≈ 7 px con la marca a 196 px) libre alrededor. */
   padding: 11px 16px;
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-panel);
-  /* La versión a color se aplica sobre blanco: el fondo del chip es casi opaco. */
-  background: var(--vidrio-fuerte);
+  /* La versión a color se aplica sobre blanco. */
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
   color: inherit;
   text-decoration: none;
   pointer-events: auto;
@@ -47,17 +46,16 @@
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-panel);
-  background: var(--vidrio-fuerte);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
   color: var(--color-accion);
   pointer-events: auto;
 }
 
 .app__lista:hover {
-  background: var(--puce-blanco);
+  background: color-mix(in srgb, var(--color-accion) 7%, var(--color-superficie));
 }
 
 @media (max-width: 720px) {

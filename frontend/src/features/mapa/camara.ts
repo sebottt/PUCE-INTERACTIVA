@@ -34,11 +34,41 @@ export const VISTA_INICIAL = {
 }
 
 export const LIMITES_CAMARA = {
-  distanciaMinima: 18,
+  distanciaMinima: 30,
   distanciaMaxima: 560,
-  // De casi cenital (plano) a casi a ras del suelo, sin pasar bajo el horizonte.
+  // De casi cenital (plano) a bastante inclinada. Más abajo, los nombres se amontonan en la
+  // línea del horizonte y un giro pequeño los barre por toda la pantalla.
   polarMinimo: MathUtils.degToRad(6),
-  polarMaximo: MathUtils.degToRad(80),
+  polarMaximo: MathUtils.degToRad(72),
+  /** La cámara no baja de aquí: el techo más alto (Edificio 5) está a unos 14 m. */
+  alturaMinima: 24,
+}
+
+/**
+ * Inclinación máxima según la distancia. La mira está en el suelo, así que la cámara queda a
+ * `distancia · cos(polar)` de altura: de cerca debe mirar más desde arriba para no entrar a
+ * un edificio.
+ */
+export function polarMaximoPara(distancia: number) {
+  const { alturaMinima, polarMaximo } = LIMITES_CAMARA
+  if (!(distancia > alturaMinima)) return 0
+  return Math.min(polarMaximo, Math.acos(alturaMinima / distancia))
+}
+
+const conAlturaMinima = new WeakSet<CameraControlsImpl>()
+
+/**
+ * camera-controls solo respeta `maxPolarAngle` al girar. Al acercarse con la rueda o al enfocar
+ * un lugar la inclinación no cambia, así que aquí se endereza la cámara a medida que se acerca.
+ */
+function mantenerSobreLosTechos(controles: CameraControlsImpl) {
+  if (conAlturaMinima.has(controles)) return
+  conAlturaMinima.add(controles)
+  controles.addEventListener('update', () => {
+    const maximo = polarMaximoPara(controles.distance)
+    controles.maxPolarAngle = maximo
+    if (controles.polarAngle > maximo + 1e-3) void controles.rotatePolarTo(maximo, true)
+  })
 }
 
 /** Paso de los botones y del teclado. */
@@ -134,6 +164,7 @@ export function configurarControles(controles: CameraControlsImpl) {
   controles.maxDistance = LIMITES_CAMARA.distanciaMaxima
   controles.minPolarAngle = LIMITES_CAMARA.polarMinimo
   controles.maxPolarAngle = LIMITES_CAMARA.polarMaximo
+  mantenerSobreLosTechos(controles)
   controles.smoothTime = 0.35
   controles.draggingSmoothTime = 0.12
   // Sin fricción en el borde: con fricción camera-controls divide entre el producto del

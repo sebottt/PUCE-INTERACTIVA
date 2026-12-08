@@ -64,9 +64,11 @@
   cursor: pointer;
 }
 
-/* Lugar seleccionado: rótulo en el azul de acción, más grande y por encima de los demás */
+/* Lugar seleccionado: rótulo en el azul de acción, más grande y por encima de los demás.
+   Se apoya sobre el pin: 32 px de pin + 4 de aire, como PIN.altoEnPantalla + SOBRE_EL_PIN. */
 .etiqueta-lugar--seleccionada {
   z-index: 1;
+  padding-bottom: 36px;
 }
 
 .etiqueta-lugar--seleccionada .etiqueta-lugar__texto {
@@ -80,13 +82,10 @@
   box-shadow: 0 0 0 2px var(--puce-blanco);
 }
 
-.etiqueta-lugar--seleccionada .etiqueta-lugar__linea {
-  background: var(--color-accion);
-}
-
+/* El pin 3D (PinSeleccion) marca el techo: el nombre se apoya sobre él, sin línea ni punto. */
+.etiqueta-lugar--seleccionada .etiqueta-lugar__linea,
 .etiqueta-lugar--seleccionada .etiqueta-lugar__punto {
-  width: 11px;
-  height: 11px;
+  display: none;
 }
 
 .etiqueta-lugar[data-categoria='servicio'] {
@@ -109,7 +108,7 @@
   padding: 5px 11px 5px 9px;
   border: 0;
   border-radius: 999px;
-  background: var(--vidrio-fuerte);
+  background: var(--color-superficie);
   box-shadow:
     0 1px 2px rgb(11 68 120 / 0.1),
     0 6px 16px rgb(11 68 120 / 0.12);
@@ -147,15 +146,6 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
 }
 
-/* Viñeta muy suave en los bordes para que los paneles de vidrio se lean mejor */
-.mapa::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 55%, transparent 62%, rgb(11 68 120 / 0.1) 100%);
-}
-
 /* ---------- Controles de cámara ---------- */
 .controles-camara {
   position: absolute;
@@ -167,11 +157,10 @@
   flex-direction: column;
   gap: 2px;
   padding: 4px;
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--color-borde);
   border-radius: 16px;
-  background: var(--vidrio);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .controles-camara__boton {
@@ -245,11 +234,10 @@
   align-items: center;
   gap: 6px;
   padding: 6px 6px 6px 16px;
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--color-borde);
   border-radius: 999px;
-  background: var(--vidrio);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
   color: var(--color-texto-2);
   font-size: 13px;
   animation: aparecer 0.3s ease-out both;
@@ -271,8 +259,10 @@
 
 .ayuda-gestos__cerrar {
   flex: none;
-  width: 32px;
-  height: 32px;
+  /* 44 px de toque; el margen negativo conserva el alto de la ayuda */
+  width: var(--toque-minimo);
+  height: var(--toque-minimo);
+  margin: -6px -6px -6px 0;
   display: grid;
   place-items: center;
   padding: 0;
@@ -299,11 +289,10 @@
   display: grid;
   gap: 10px;
   padding: 20px 22px;
-  border: 1px solid rgb(255 255 255 / 0.8);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-panel);
-  background: var(--vidrio-fuerte);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px);
   text-align: left;
 }
 

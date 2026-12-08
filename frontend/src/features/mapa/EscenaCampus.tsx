@@ -7,6 +7,7 @@ import { DesplazamientoVista } from './DesplazamientoVista'
 import { CapaEtiquetas, type Etiqueta, type NodosEtiquetas } from './EtiquetasLugares'
 import { CIELO, PALETA } from './materiales'
 import { ModeloCampus, type CajasCampus } from './ModeloCampus'
+import { PinSeleccion } from './PinSeleccion'
 
 type Props = {
   esPantallaAngosta: boolean
@@ -122,6 +123,7 @@ export function EscenaCampus({
             alUbicarEtiquetas={setEtiquetas}
           />
         </Suspense>
+        <PinSeleccion etiquetas={etiquetas} />
       </Canvas>
       <CapaEtiquetas etiquetas={etiquetas} nodos={nodosEtiquetas} />
     </>
