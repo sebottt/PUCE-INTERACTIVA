@@ -61,8 +61,7 @@ export function DesplazamientoVista() {
     }
     const previo = aplicado.current
     if (
-      !previo ||
-      previo.x !== nuevo.x ||
+      previo?.x !== nuevo.x ||
       previo.y !== nuevo.y ||
       previo.ancho !== nuevo.ancho ||
       previo.alto !== nuevo.alto

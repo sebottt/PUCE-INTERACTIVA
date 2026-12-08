@@ -69,7 +69,9 @@ export function EscenaCampus({
       if (!controles) return
       if (rendererRef.current) rendererRef.current.shadowMap.needsUpdate = true
       configurarControles(controles)
-      encuadrarCampus(controles, cajas, encuadreAngosto).then(() => alListo(controles))
+      // Aunque la animación inicial falle, el mapa se entrega: sin esto el aviso de carga no se iría.
+      const listo = () => alListo(controles)
+      encuadrarCampus(controles, cajas, encuadreAngosto).then(listo, listo)
     },
     [alListo, encuadreAngosto],
   )
