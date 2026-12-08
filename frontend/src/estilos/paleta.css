@@ -1,0 +1,89 @@
+/*
+  Paleta PUCE (documento «Nueva paleta de colores PUCE, reducida»).
+  Aquí están todos los colores que puede usar la interfaz. No se agregan colores fuera de esta lista:
+  cuando hace falta un tono más suave se usa el mismo color con transparencia sobre blanco.
+
+  Cada color tiene una sola función, así el color también comunica:
+  - Acción, selección y ruta ......... azul institucional  #164284
+  - «Mi punto» (I3) .................. cian institucional  #00a0dd
+  - Texto principal / secundario ..... #000000 / #575756
+  - Superficie oscura ................ #0b4478 (acompañamiento)
+  - Sobretítulos y enlaces ........... #0073a8 (análogo; el cian no alcanza contraste en texto pequeño)
+  - Próxima parada (I4) .............. #eaa100 con texto negro
+  - Destino de ruta (I4) ............. #e2630f
+  - Abierto / aviso .................. #00853c / #db4f14
+*/
+:root {
+  /* Colores de marca */
+  --puce-azul: #164284;
+  --puce-cian: #00a0dd;
+  --puce-gris: #575756;
+  --puce-blanco: #ffffff;
+  --puce-negro: #000000;
+
+  /* Análogos · posgrados */
+  --puce-posgrado-1: #283389;
+  --puce-posgrado-2: #0f4496;
+  --puce-posgrado-3: #164284;
+  --puce-posgrado-4: #0073a8;
+  --puce-posgrado-5: #00889e;
+
+  /* Análogos · grados */
+  --puce-grado-1: #324798;
+  --puce-grado-2: #006eb6;
+  --puce-grado-3: #00a0dd;
+  --puce-grado-4: #00a5c3;
+  --puce-grado-5: #009e8b;
+
+  /* Colores de acompañamiento */
+  --puce-acomp-1: #004464;
+  --puce-acomp-2: #0b4478;
+  --puce-acomp-3: #006ab4;
+  --puce-acomp-4: #00ace0;
+
+  /* Colores de énfasis */
+  --puce-enf-indigo: #2f2a7f;
+  --puce-enf-lila: #9281bc;
+  --puce-enf-magenta: #a32165;
+  --puce-enf-verde: #00853c;
+  --puce-enf-turquesa: #009d88;
+  --puce-enf-rojizo: #db4f14;
+  --puce-enf-naranja: #e2630f;
+  --puce-enf-ambar: #eaa100;
+  --puce-enf-amarillo: #debb00;
+
+  /* Funciones */
+  --color-accion: var(--puce-azul);
+  --color-mi-punto: var(--puce-cian);
+  --color-texto: var(--puce-negro);
+  --color-texto-2: var(--puce-gris);
+  --color-superficie: var(--puce-blanco);
+  --color-superficie-oscura: var(--puce-acomp-2);
+  --color-sobretitulo: var(--puce-posgrado-4);
+  --color-proxima-parada: var(--puce-enf-ambar);
+  --color-destino: var(--puce-enf-naranja);
+  --color-abierto: var(--puce-enf-verde);
+  --color-aviso: var(--puce-enf-rojizo);
+
+  /* Categorías de lugares (punto de color en etiquetas y filtros) */
+  --categoria-edificio: var(--puce-acomp-2);
+  --categoria-servicio: var(--puce-enf-turquesa);
+  --categoria-tramite: var(--puce-enf-indigo);
+  --categoria-comida: var(--puce-enf-ambar);
+  --categoria-parqueo: var(--puce-gris);
+  --categoria-area-verde: var(--puce-enf-verde);
+
+  /* Tonos suaves: el azul institucional con transparencia */
+  --azul-a04: rgb(22 66 132 / 0.04);
+  --azul-a07: rgb(22 66 132 / 0.07);
+  --azul-a10: rgb(22 66 132 / 0.1);
+  --azul-a16: rgb(22 66 132 / 0.16);
+  --vidrio: rgb(255 255 255 / 0.82);
+  --vidrio-fuerte: rgb(255 255 255 / 0.94);
+  --sombra-flotante: 0 1px 2px rgb(11 68 120 / 0.06), 0 12px 32px rgb(11 68 120 / 0.12);
+
+  /* Forma */
+  --radio-panel: 18px;
+  --radio-control: 12px;
+  --toque-minimo: 44px;
+}

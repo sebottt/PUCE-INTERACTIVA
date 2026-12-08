@@ -1,0 +1,81 @@
+.app {
+  position: relative;
+  height: 100%;
+  height: 100dvh;
+}
+
+.app__contenido {
+  position: absolute;
+  inset: 0;
+}
+
+.app__barra {
+  position: absolute;
+  z-index: 10;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.app__marca {
+  display: inline-flex;
+  /* Zona de respeto del manual: al menos 1x (≈ 7 px con la marca a 196 px) libre alrededor. */
+  padding: 11px 16px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radio-panel);
+  /* La versión a color se aplica sobre blanco: el fondo del chip es casi opaco. */
+  background: var(--vidrio-fuerte);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.app__busqueda {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.app__lista {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radio-panel);
+  background: var(--vidrio-fuerte);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--color-accion);
+  pointer-events: auto;
+}
+
+.app__lista:hover {
+  background: var(--puce-blanco);
+}
+
+@media (max-width: 720px) {
+  /* La marca arriba y, debajo, el buscador a todo el ancho */
+  .app__barra {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app__busqueda {
+    flex: 1 1 100%;
+  }
+
+  .app__lista {
+    width: 48px;
+    height: 48px;
+  }
+}

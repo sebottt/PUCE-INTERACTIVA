@@ -1,0 +1,6 @@
+export { PanelFicha } from './PanelFicha'
+export { FichaLugar } from './FichaLugar'
+export { FichaServicio } from './FichaServicio'
+export { FichaTramite } from './FichaTramite'
+export { ListaLugares } from './ListaLugares'
+export { FichaNoEncontrada } from './PartesFicha'
