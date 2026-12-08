@@ -1,5 +1,6 @@
 import type { CameraControlsImpl } from '@react-three/drei'
 import { Icono, type NombreIcono } from '@/compartido/componentes/Icono'
+import { useIntro } from '@/estado/intro'
 import { PASOS, restablecerVista } from './camara'
 
 type Accion = {
@@ -34,6 +35,18 @@ const VISTA: Accion[] = [
   },
 ]
 
+// TEMPORAL, para pruebas: repite la entrada de los edificios. Solo existe con «npm run dev»;
+// ni el build ni las pruebas lo incluyen. Quitar cuando la animación quede aprobada.
+const ENSAYO: Accion[] =
+  import.meta.env.MODE === 'development'
+    ? [
+        {
+          etiqueta: 'Repetir la entrada (pruebas)',
+          icono: 'edificio',
+          ejecutar: () => useIntro.getState().repetir(),
+        },
+      ]
+    : []
 type Props = { controles: CameraControlsImpl | null }
 
 /** Botones de cámara (RF-02, RF-03). Quedan desactivados hasta que el mapa termina de cargar. */
@@ -64,6 +77,7 @@ export function ControlesCamara({ controles }: Props) {
       {ZOOM.map(boton)}
       <span className="controles-camara__separador" aria-hidden="true" />
       {VISTA.map(boton)}
+      {ENSAYO.map(boton)}
     </div>
   )
 }

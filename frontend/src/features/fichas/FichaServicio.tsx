@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { Icono } from '@/compartido/componentes/Icono'
 import {
   obtenerLugar,
   obtenerServicio,
@@ -7,11 +8,12 @@ import {
   tramitesDeServicio,
 } from '@/servicios/contenido'
 import {
+  AccionesFicha,
   EnlaceVolver,
   FichaNoEncontrada,
   FilaEnlace,
   HorarioAtencion,
-  MarcaEjemplo,
+  MetaFicha,
 } from './PartesFicha'
 
 /** Ficha de un servicio: qué ofrece, dónde, cuándo y sus trámites (RF-09, RF-11). */
@@ -29,7 +31,7 @@ export function FichaServicio() {
       <h2 className="ficha__titulo" tabIndex={-1}>
         {servicio.nombre}
       </h2>
-      {servicio.ejemplo && <MarcaEjemplo />}
+      <MetaFicha horario={servicio.horario} ejemplo={servicio.ejemplo} />
       <p className="ficha__texto">{servicio.descripcion}</p>
 
       <dl className="ficha__datos">
@@ -65,9 +67,8 @@ export function FichaServicio() {
             <FilaEnlace
               key={tramite.id}
               a={rutaTramite(tramite)}
-              icono="tramite"
+              tipo="tramite"
               titulo={tramite.nombre}
-              categoria="tramite"
             />
           ))}
         </ul>
@@ -75,6 +76,15 @@ export function FichaServicio() {
         <p className="ficha__texto ficha__texto--suave">
           Este servicio no tiene trámites publicados.
         </p>
+      )}
+
+      {lugar && (
+        <AccionesFicha>
+          <Link className="boton-primario" to={rutaLugar(lugar)}>
+            <Icono nombre="lugar" tamano={18} />
+            Ver el lugar
+          </Link>
+        </AccionesFicha>
       )}
     </article>
   )

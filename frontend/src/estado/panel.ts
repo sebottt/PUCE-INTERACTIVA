@@ -9,6 +9,13 @@ type EstadoPanel = {
   izquierda: number
   abajo: number
   arriba: number
+  /** Borde derecho de la barra de arriba: en computadora no ocupa todo el ancho. */
+  arribaDerecha: number
 }
 
-export const usePanel = create<EstadoPanel>(() => ({ izquierda: 0, abajo: 0, arriba: 0 }))
+export const usePanel = create<EstadoPanel>(() => ({
+  izquierda: 0,
+  abajo: 0,
+  arriba: 0,
+  arribaDerecha: 0,
+}))

@@ -1,0 +1,170 @@
+/* ---------- Panel: lateral en computadora, hoja inferior en teléfono ---------- */
+.panel-ficha {
+  position: absolute;
+  z-index: 5;
+  top: 96px;
+  left: 20px;
+  bottom: 20px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-panel);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-flotante);
+  animation: entrar-panel 0.24s ease-out both;
+}
+
+@keyframes entrar-panel {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+
+.panel-ficha__barra {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 0 20px;
+}
+
+/* Ranura del botón de volver: deja pasar los toques al asa salvo sobre el botón */
+.panel-ficha__volver {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.panel-ficha__volver > * {
+  pointer-events: auto;
+}
+
+/* Sin botón de volver (directorio, página no encontrada), el título sube a la fila de la X */
+.panel-ficha:has(.panel-ficha__volver:empty) .panel-ficha__barra {
+  margin-bottom: calc(-1 * var(--toque-minimo));
+}
+
+.panel-ficha:has(.panel-ficha__volver:empty) :is(.ficha__sobretitulo, .ficha__titulo) {
+  padding-right: 48px;
+}
+
+.panel-ficha__cerrar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-left: auto;
+  width: var(--toque-minimo);
+  height: var(--toque-minimo);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-control);
+  background: transparent;
+  color: var(--color-texto-2);
+  cursor: pointer;
+}
+
+.panel-ficha__cerrar:hover {
+  background: var(--azul-a07);
+  color: var(--color-accion);
+}
+
+.panel-ficha__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 24px 24px;
+}
+
+/* Pie fijo con las acciones principales; desaparece si la ficha no tiene ninguna */
+.panel-ficha__pie {
+  flex: none;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.panel-ficha__pie:empty,
+.panel-ficha__pie:has(> .ficha__acciones:empty) {
+  display: none;
+}
+
+/* ---------- Teléfono: hoja inferior ---------- */
+@media (max-width: 720px) {
+  .panel-ficha {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 50dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+    transition: max-height 0.3s ease;
+    animation-name: subir-hoja;
+  }
+
+  /* Extendida llega justo debajo de la marca y el buscador (12 + 64 + 8 + 48 = 132 px) */
+  .panel-ficha[data-expandida] {
+    max-height: calc(100dvh - 140px);
+  }
+
+  @keyframes subir-hoja {
+    from {
+      translate: 0 40px;
+      opacity: 0;
+    }
+  }
+
+  /* Una sola fila: el asa arriba al centro, volver a la izquierda y cerrar a la derecha */
+  .panel-ficha__barra {
+    padding: 16px 8px 0 14px;
+  }
+
+  /* Asa de la hoja: un toque la extiende o la reduce */
+  .panel-ficha__asa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .panel-ficha__asa::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    translate: -50% 0;
+    border-radius: 3px;
+    background: var(--azul-a16);
+  }
+
+  .panel-ficha__cuerpo {
+    padding: 6px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* Con pie, es el pie el que deja libre el borde inferior del teléfono */
+  .panel-ficha:has(.panel-ficha__pie .ficha__acciones > *) .panel-ficha__cuerpo {
+    padding-bottom: 16px;
+  }
+
+  .panel-ficha__pie {
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .panel-ficha__pie .ficha__acciones > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 12px;
+  }
+}

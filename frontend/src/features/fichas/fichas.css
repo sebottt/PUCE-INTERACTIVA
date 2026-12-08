@@ -1,60 +1,3 @@
-/* ---------- Panel: lateral en computadora, hoja inferior en teléfono ---------- */
-.panel-ficha {
-  position: absolute;
-  z-index: 5;
-  top: 96px;
-  left: 20px;
-  bottom: 20px;
-  width: 400px;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgb(255 255 255 / 0.8);
-  border-radius: var(--radio-panel);
-  background: var(--vidrio-fuerte);
-  box-shadow: var(--sombra-flotante);
-  backdrop-filter: blur(18px) saturate(1.2);
-  animation: entrar-panel 0.24s ease-out both;
-}
-
-@keyframes entrar-panel {
-  from {
-    opacity: 0;
-    translate: -12px 0;
-  }
-}
-
-.panel-ficha__barra {
-  position: absolute;
-  z-index: 1;
-  top: 10px;
-  right: 10px;
-}
-
-.panel-ficha__cerrar {
-  width: var(--toque-minimo);
-  height: var(--toque-minimo);
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radio-control);
-  background: transparent;
-  color: var(--color-texto-2);
-  cursor: pointer;
-}
-
-.panel-ficha__cerrar:hover {
-  background: var(--azul-a07);
-  color: var(--color-accion);
-}
-
-.panel-ficha__cuerpo {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 20px 24px 24px;
-}
-
 /* ---------- Contenido de una ficha ---------- */
 .ficha {
   --color-categoria: var(--categoria-edificio);
@@ -77,21 +20,48 @@
 }
 
 .ficha__volver {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  margin: 0 0 12px;
-  /* Deja libre la esquina del botón de cerrar */
-  padding-right: 48px;
-  color: var(--color-sobretitulo);
-  font-size: 13px;
+  gap: 8px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 14px 0 4px;
+  border-radius: 999px;
+  background: var(--azul-a07);
+  color: var(--color-accion);
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+/* El área de toque llega a 44 px sin agrandar la píldora */
+.ficha__volver::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
 }
 
 .ficha__volver:hover {
-  text-decoration: underline;
+  background: var(--azul-a16);
+}
+
+.ficha__volver-icono {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-superficie);
+  box-shadow: 0 1px 2px rgb(11 68 120 / 0.16);
+}
+
+.ficha__volver-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ficha__sobretitulo {
@@ -117,7 +87,6 @@
 
 .ficha__titulo {
   margin: 0;
-  padding-right: 40px;
   color: var(--color-texto);
   font-size: 28px;
   font-weight: 700;
@@ -135,9 +104,40 @@
   outline: none;
 }
 
+.ficha__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+
+.ficha__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-aviso) 10%, white);
+  color: var(--color-aviso);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.ficha__estado::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ficha__estado[data-abierto] {
+  background: color-mix(in srgb, var(--color-abierto) 10%, white);
+  color: var(--color-abierto);
+}
+
 .ficha__ejemplo {
-  display: inline-block;
-  margin: 10px 0 0;
   padding: 3px 8px;
   border-radius: 6px;
   background: color-mix(in srgb, var(--color-aviso) 10%, white);
@@ -198,6 +198,7 @@
 
 .ficha__donde a,
 .ficha__datos a {
+  padding-block: 12px;
   color: var(--color-accion);
   font-weight: 600;
 }
@@ -231,7 +232,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 24px;
 }
 
 /* ---------- Pestañas ---------- */
@@ -246,7 +246,7 @@
 
 .pestanas__pestana {
   flex: 1;
-  min-height: 40px;
+  min-height: var(--toque-minimo);
   padding: 0 8px;
   border: 0;
   border-radius: 10px;
@@ -313,33 +313,6 @@
   font-size: 12.5px;
 }
 
-/* ---------- Horario ---------- */
-.horario {
-  display: grid;
-  gap: 4px;
-}
-
-.horario__estado {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-aviso);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.horario__estado::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.horario__estado[data-abierto] {
-  color: var(--color-abierto);
-}
-
 /* ---------- Pasos de un trámite ---------- */
 .pasos {
   margin: 0;
@@ -375,156 +348,8 @@
   font-weight: 700;
 }
 
-/* ---------- Filas que llevan a otra ficha ---------- */
-.lista-enlaces {
-  display: grid;
-  gap: 2px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ficha__subtitulo + .lista-enlaces {
-  margin-top: 0;
-}
-
-.fila-enlace {
-  --color-categoria: var(--categoria-edificio);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 8px 10px;
-  border-radius: var(--radio-control);
-  color: var(--color-texto-2);
-  text-decoration: none;
-}
-
-.fila-enlace:hover {
-  background: var(--azul-a07);
-  color: var(--color-accion);
-}
-
-.fila-enlace[data-categoria='servicio'] {
-  --color-categoria: var(--categoria-servicio);
-}
-.fila-enlace[data-categoria='tramite'] {
-  --color-categoria: var(--categoria-tramite);
-}
-.fila-enlace[data-categoria='comida'] {
-  --color-categoria: var(--categoria-comida);
-}
-.fila-enlace[data-categoria='parqueo'] {
-  --color-categoria: var(--categoria-parqueo);
-}
-.fila-enlace[data-categoria='area-verde'] {
-  --color-categoria: var(--categoria-area-verde);
-}
-
-.fila-enlace__icono {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--color-categoria) 12%, white);
-  color: var(--color-categoria);
-}
-
-.fila-enlace__texto {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 2px;
-}
-
-.fila-enlace__titulo {
-  color: var(--color-texto);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.fila-enlace__detalle {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--color-texto-2);
-  font-size: 12.5px;
-  line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-/* ---------- Teléfono: hoja inferior ---------- */
+/* ---------- Teléfono ---------- */
 @media (max-width: 720px) {
-  .panel-ficha {
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    max-height: 50dvh;
-    border-radius: 22px 22px 0 0;
-    border-bottom: 0;
-    transition: max-height 0.3s ease;
-    animation-name: subir-hoja;
-  }
-
-  /* Extendida llega justo debajo de la marca y el buscador (12 + 64 + 8 + 48 = 132 px) */
-  .panel-ficha[data-expandida] {
-    max-height: calc(100dvh - 140px);
-  }
-
-  @keyframes subir-hoja {
-    from {
-      translate: 0 40px;
-      opacity: 0;
-    }
-  }
-
-  .panel-ficha__barra {
-    position: relative;
-    top: 0;
-    right: 0;
-    flex: none;
-    height: 30px;
-  }
-
-  /* Asa de la hoja: un toque la extiende o la reduce */
-  .panel-ficha__asa {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-  }
-
-  .panel-ficha__asa::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    width: 40px;
-    height: 5px;
-    translate: -50% 0;
-    border-radius: 3px;
-    background: var(--azul-a16);
-  }
-
-  .panel-ficha__cerrar {
-    position: absolute;
-    top: 4px;
-    right: 8px;
-  }
-
-  .panel-ficha__cuerpo {
-    padding: 4px 18px calc(20px + env(safe-area-inset-bottom));
-  }
-
   .ficha__titulo {
     font-size: 24px;
   }

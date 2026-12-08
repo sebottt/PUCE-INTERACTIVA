@@ -1,5 +1,7 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useAhora } from '@/compartido/hooks/useAhora'
+import { estaAbierto } from '@/compartido/utilidades/horario'
 import { NOMBRE_CATEGORIA } from '@/datos/lugares'
 import {
   obtenerLugarPorSlug,
@@ -14,8 +16,9 @@ import {
   FichaNoEncontrada,
   FilaEnlace,
   HorarioAtencion,
-  MarcaEjemplo,
+  MetaFicha,
 } from './PartesFicha'
+import { Pestanas } from './Pestanas'
 
 /** Ficha de un edificio o área (RF-07, RF-08), con sus servicios y trámites (RF-09, RF-11). */
 export function FichaLugar() {
@@ -26,54 +29,26 @@ export function FichaLugar() {
   return <ContenidoLugar key={lugar.id} lugar={lugar} />
 }
 
-type Pestana = 'informacion' | 'servicios' | 'tramites'
+type Seccion = 'informacion' | 'servicios' | 'tramites'
 
 function ContenidoLugar({ lugar }: { lugar: Lugar }) {
-  const base = useId()
   const servicios = serviciosDeLugar(lugar.id)
   const tramites = tramitesDeLugar(lugar.id)
   const tieneInformacion = Boolean(lugar.descripcion || lugar.plantas?.length || lugar.horario)
-  const [pestana, setPestana] = useState<Pestana>('informacion')
-  const botones = useRef(new Map<Pestana, HTMLButtonElement>())
-
-  const pestanas: { id: Pestana; texto: string }[] = [
-    { id: 'informacion', texto: 'Información' },
-    { id: 'servicios', texto: `Servicios (${servicios.length})` },
-    { id: 'tramites', texto: `Trámites (${tramites.length})` },
-  ]
-
-  // Flechas entre pestañas, como en cualquier grupo de pestañas accesible.
-  const alPresionar = (evento: KeyboardEvent) => {
-    const actual = pestanas.findIndex(({ id }) => id === pestana)
-    const destino =
-      evento.key === 'ArrowRight'
-        ? (actual + 1) % pestanas.length
-        : evento.key === 'ArrowLeft'
-          ? (actual - 1 + pestanas.length) % pestanas.length
-          : evento.key === 'Home'
-            ? 0
-            : evento.key === 'End'
-              ? pestanas.length - 1
-              : -1
-    if (destino < 0) return
-    evento.preventDefault()
-    const id = pestanas[destino].id
-    setPestana(id)
-    botones.current.get(id)?.focus()
-  }
-
+  const [seccion, setSeccion] = useState<Seccion>('informacion')
+  const ahora = useAhora()
   const categoria = NOMBRE_CATEGORIA[lugar.categoria].uno
 
   return (
     <article className="ficha" data-categoria={lugar.categoria}>
-      <EnlaceVolver a="/lista">Todos los lugares</EnlaceVolver>
+      <EnlaceVolver a="/lista">Directorio</EnlaceVolver>
       <p className="ficha__sobretitulo">
         {lugar.funcion ? `${categoria} · ${lugar.funcion}` : categoria}
       </p>
       <h2 className="ficha__titulo" tabIndex={-1}>
         {lugar.nombre}
       </h2>
-      {lugar.ejemplo && <MarcaEjemplo />}
+      <MetaFicha horario={lugar.horario} ejemplo={lugar.ejemplo} />
       {lugar.etiquetas && (
         <ul className="ficha__etiquetas" aria-label="Qué hay aquí">
           {lugar.etiquetas.map((etiqueta) => (
@@ -82,36 +57,17 @@ function ContenidoLugar({ lugar }: { lugar: Lugar }) {
         </ul>
       )}
 
-      <div className="pestanas" role="tablist" aria-label="Secciones de la ficha">
-        {pestanas.map(({ id, texto }) => (
-          <button
-            key={id}
-            ref={(boton) => {
-              if (boton) botones.current.set(id, boton)
-              else botones.current.delete(id)
-            }}
-            type="button"
-            role="tab"
-            id={`${base}-${id}`}
-            aria-selected={pestana === id}
-            aria-controls={`${base}-${id}-panel`}
-            tabIndex={pestana === id ? 0 : -1}
-            className="pestanas__pestana"
-            onClick={() => setPestana(id)}
-            onKeyDown={alPresionar}
-          >
-            {texto}
-          </button>
-        ))}
-      </div>
-
-      <div
-        role="tabpanel"
-        id={`${base}-${pestana}-panel`}
-        aria-labelledby={`${base}-${pestana}`}
-        className="ficha__seccion"
+      <Pestanas
+        etiqueta="Secciones de la ficha"
+        actual={seccion}
+        alElegir={setSeccion}
+        pestanas={[
+          { id: 'informacion', texto: 'Información' },
+          { id: 'servicios', texto: `Servicios (${servicios.length})` },
+          { id: 'tramites', texto: `Trámites (${tramites.length})` },
+        ]}
       >
-        {pestana === 'informacion' &&
+        {seccion === 'informacion' &&
           (tieneInformacion ? (
             <>
               {lugar.descripcion && <p className="ficha__texto">{lugar.descripcion}</p>}
@@ -145,17 +101,17 @@ function ContenidoLugar({ lugar }: { lugar: Lugar }) {
             </p>
           ))}
 
-        {pestana === 'servicios' &&
+        {seccion === 'servicios' &&
           (servicios.length ? (
             <ul className="lista-enlaces">
               {servicios.map((servicio) => (
                 <FilaEnlace
                   key={servicio.id}
                   a={rutaServicio(servicio)}
-                  icono="servicio"
+                  tipo="servicio"
                   titulo={servicio.nombre}
                   detalle={servicio.descripcion}
-                  categoria="servicio"
+                  abierto={servicio.horario && estaAbierto(servicio.horario, ahora)}
                 />
               ))}
             </ul>
@@ -165,17 +121,16 @@ function ContenidoLugar({ lugar }: { lugar: Lugar }) {
             </p>
           ))}
 
-        {pestana === 'tramites' &&
+        {seccion === 'tramites' &&
           (tramites.length ? (
             <ul className="lista-enlaces">
               {tramites.map((tramite) => (
                 <FilaEnlace
                   key={tramite.id}
                   a={rutaTramite(tramite)}
-                  icono="tramite"
+                  tipo="tramite"
                   titulo={tramite.nombre}
                   detalle={tramite.ubicacion}
-                  categoria="tramite"
                 />
               ))}
             </ul>
@@ -184,7 +139,7 @@ function ContenidoLugar({ lugar }: { lugar: Lugar }) {
               Aquí no se hacen trámites publicados.
             </p>
           ))}
-      </div>
+      </Pestanas>
     </article>
   )
 }

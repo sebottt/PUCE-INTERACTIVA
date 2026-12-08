@@ -87,7 +87,7 @@ describe('Ficha de un trámite', () => {
       'href',
       '/lugar/aulario-2',
     )
-    expect(screen.getByRole('link', { name: 'Servicio relacionado' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Ver el servicio' })).toHaveAttribute(
       'href',
       '/servicio/centro-simulacion',
     )
@@ -107,15 +107,37 @@ describe('Ficha de un servicio', () => {
 })
 
 describe('Vista en texto', () => {
-  it('lista lugares por categoría, servicios y trámites', () => {
+  it('empieza por los lugares, agrupados por categoría', () => {
     abrir('/lista')
+    expect(screen.getByRole('tab', { name: /^Lugares/ })).toHaveAttribute('aria-selected', 'true')
     const edificios = screen.getByRole('heading', { name: /^Edificios/ }).parentElement!
     expect(within(edificios).getByRole('link', { name: /Aulario 2/ })).toHaveAttribute(
       'href',
       '/lugar/aulario-2',
     )
-    expect(screen.getByRole('heading', { name: /^Servicios/ })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /^Trámites/ })).toBeInTheDocument()
+  })
+
+  it('dice si un lugar con horario está abierto', () => {
+    abrir('/lista')
+    const fila = screen.getByRole('link', { name: /Aulario 2/ })
+    expect(within(fila).getByText(/^(Abierto|Cerrado)$/)).toBeInTheDocument()
+    // Sin horario publicado no se inventa un estado.
+    const sinHorario = screen.getByRole('link', { name: /Edificio 6/ })
+    expect(within(sinHorario).queryByText(/^(Abierto|Cerrado)$/)).not.toBeInTheDocument()
+  })
+
+  it('sus pestañas muestran servicios y trámites, y quedan en la dirección', async () => {
+    const usuario = abrir('/lista')
+    await usuario.click(screen.getByRole('tab', { name: /^Trámites/ }))
+    expect(screen.getByRole('link', { name: /Certificado de notas/ })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Edificios/ })).not.toBeInTheDocument()
+    await usuario.click(screen.getByRole('tab', { name: /^Servicios/ }))
+    expect(screen.getByRole('tab', { name: /^Servicios/ })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('abre directo en la pestaña que indica la dirección', () => {
+    abrir('/lista?ver=tramites')
+    expect(screen.getByRole('tab', { name: /^Trámites/ })).toHaveAttribute('aria-selected', 'true')
   })
 })
 

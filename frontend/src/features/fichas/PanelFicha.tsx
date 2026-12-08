@@ -1,9 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icono } from '@/compartido/componentes/Icono'
 import { useConsultaMedios } from '@/compartido/hooks/useConsultaMedios'
 import { usePanel } from '@/estado/panel'
+import { ContextoRanuras } from './ranuras'
 import './fichas.css'
+import './panel.css'
 
 /**
  * Panel donde se abren las fichas: lateral en computadora y hoja inferior en teléfono (RNF-02),
@@ -17,6 +19,9 @@ export function PanelFicha() {
   const cuerpo = useRef<HTMLDivElement>(null)
   const esAngosta = useConsultaMedios('(max-width: 720px)')
   const [expandida, setExpandida] = useState(false)
+  const [arriba, setArriba] = useState<HTMLElement | null>(null)
+  const [abajo, setAbajo] = useState<HTMLElement | null>(null)
+  const ranuras = useMemo(() => ({ arriba, abajo }), [arriba, abajo])
 
   // Informa al mapa cuánto tapa el panel.
   useLayoutEffect(() => {
@@ -73,6 +78,8 @@ export function PanelFicha() {
             onClick={() => setExpandida((actual) => !actual)}
           />
         )}
+        {/* Aquí la ficha pone su botón de volver (EnCabecera). */}
+        <div ref={setArriba} className="panel-ficha__volver" />
         <button
           type="button"
           className="panel-ficha__cerrar"
@@ -82,9 +89,13 @@ export function PanelFicha() {
           <Icono nombre="cerrar" tamano={18} />
         </button>
       </div>
-      <div ref={cuerpo} className="panel-ficha__cuerpo">
-        <Outlet />
-      </div>
+      <ContextoRanuras.Provider value={ranuras}>
+        <div ref={cuerpo} className="panel-ficha__cuerpo">
+          <Outlet />
+        </div>
+      </ContextoRanuras.Provider>
+      {/* Acciones principales de la ficha (EnPie): siempre a la vista, aunque sea larga. */}
+      <div ref={setAbajo} className="panel-ficha__pie" />
     </aside>
   )
 }

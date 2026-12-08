@@ -57,7 +57,10 @@
   --color-mi-punto: var(--puce-cian);
   --color-texto: var(--puce-negro);
   --color-texto-2: var(--puce-gris);
+  /* Paneles sobre el mapa: blancos y sólidos. Sin transparencia el texto se lee igual sobre
+     cualquier fondo y el navegador no recalcula un desenfoque en cada cuadro del mapa. */
   --color-superficie: var(--puce-blanco);
+  --color-borde: rgb(11 68 120 / 0.1);
   --color-superficie-oscura: var(--puce-acomp-2);
   --color-sobretitulo: var(--puce-posgrado-4);
   --color-proxima-parada: var(--puce-enf-ambar);
@@ -78,8 +81,6 @@
   --azul-a07: rgb(22 66 132 / 0.07);
   --azul-a10: rgb(22 66 132 / 0.1);
   --azul-a16: rgb(22 66 132 / 0.16);
-  --vidrio: rgb(255 255 255 / 0.82);
-  --vidrio-fuerte: rgb(255 255 255 / 0.94);
   --sombra-flotante: 0 1px 2px rgb(11 68 120 / 0.06), 0 12px 32px rgb(11 68 120 / 0.12);
 
   /* Forma */

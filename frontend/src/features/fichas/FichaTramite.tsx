@@ -7,7 +7,13 @@ import {
   rutaLugar,
   rutaServicio,
 } from '@/servicios/contenido'
-import { EnlaceVolver, FichaNoEncontrada, HorarioAtencion, MarcaEjemplo } from './PartesFicha'
+import {
+  AccionesFicha,
+  EnlaceVolver,
+  FichaNoEncontrada,
+  HorarioAtencion,
+  MetaFicha,
+} from './PartesFicha'
 
 /**
  * Detalle de un trámite (RF-10): pasos numerados y, cuando aplica, requisitos, documentos,
@@ -38,7 +44,7 @@ export function FichaTramite() {
       <h2 className="ficha__titulo ficha__titulo--largo" tabIndex={-1}>
         {tramite.nombre}
       </h2>
-      {tramite.ejemplo && <MarcaEjemplo />}
+      <MetaFicha horario={tramite.horario} ejemplo={tramite.ejemplo} />
       {lugar && (
         <p className="ficha__donde">
           Se realiza en:{' '}
@@ -67,7 +73,7 @@ export function FichaTramite() {
         </dl>
       )}
 
-      <div className="ficha__acciones">
+      <AccionesFicha>
         {lugar && (
           <Link className="boton-primario" to={rutaLugar(lugar)}>
             <Icono nombre="lugar" tamano={18} />
@@ -77,10 +83,10 @@ export function FichaTramite() {
         {servicio && (
           <Link className="boton-secundario" to={rutaServicio(servicio)}>
             <Icono nombre="servicio" tamano={18} />
-            Servicio relacionado
+            Ver el servicio
           </Link>
         )}
-      </div>
+      </AccionesFicha>
     </article>
   )
 }
