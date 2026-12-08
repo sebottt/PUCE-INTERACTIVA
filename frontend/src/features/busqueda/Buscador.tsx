@@ -233,7 +233,16 @@ export function Buscador() {
                     // El campo conserva el foco: el clic no debe cerrar la lista antes de elegir.
                     onMouseDown={(evento) => evento.preventDefault()}
                     onMouseMove={() => setActivo(posicion)}
+                    // El foco vive en el campo (aria-activedescendant); si una opción llegara a
+                    // tenerlo, Enter y Espacio también la eligen.
+                    tabIndex={-1}
                     onClick={() => elegir(opcion)}
+                    onKeyDown={(evento) => {
+                      if (evento.key === 'Enter' || evento.key === ' ') {
+                        evento.preventDefault()
+                        elegir(opcion)
+                      }
+                    }}
                   >
                     <span className="buscador__icono" aria-hidden="true">
                       <Icono nombre={ICONO[opcion.tipo]} tamano={18} />

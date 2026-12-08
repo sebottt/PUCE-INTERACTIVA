@@ -105,7 +105,8 @@ export function SeleccionLugares({ escena }: { escena: Object3D }) {
     const lugar = seleccionado ? escena.getObjectByName(seleccionado) : undefined
     if (!lugar) return
     const deshacer = resaltar(lugar)
-    if (controles) enfocarLugar(controles, new Box3().setFromObject(lugar))
+    // La transición de cámara no se espera: otra selección puede interrumpirla.
+    if (controles) void enfocarLugar(controles, new Box3().setFromObject(lugar))
     invalidate()
     return () => {
       deshacer()

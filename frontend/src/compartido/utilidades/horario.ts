@@ -15,7 +15,7 @@ export function describirDias(dias: number[]): string {
   if (!ordenados.length) return ''
   const seguidos = ordenados.every((dia, i) => i === 0 || dia === ordenados[i - 1] + 1)
   if (ordenados.length > 2 && seguidos) {
-    return mayuscula(`${DIAS[ordenados[0]]} a ${DIAS[ordenados[ordenados.length - 1]]}`)
+    return mayuscula(`${DIAS[ordenados[0]]} a ${DIAS[ordenados.at(-1) ?? 0]}`)
   }
   const nombres = ordenados.map((dia) => DIAS[dia])
   const ultimo = nombres.pop()

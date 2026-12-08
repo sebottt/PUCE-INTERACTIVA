@@ -38,8 +38,8 @@ export function sombra(hex: HexPaleta, fuerza: number): string {
  */
 export function mezclar(hex: string, con: string, fuerza: number): string {
   const f = Math.min(1, Math.max(0, fuerza))
-  const a = parseInt(hex.slice(1), 16)
-  const b = parseInt(con.slice(1), 16)
+  const a = Number.parseInt(hex.slice(1), 16)
+  const b = Number.parseInt(con.slice(1), 16)
   let resultado = 0
   for (const desplazamiento of [16, 8, 0]) {
     const ca = (a >> desplazamiento) & 0xff

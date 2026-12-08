@@ -141,11 +141,17 @@ export function CapaEtiquetas({
             .join(' ')}
           data-categoria={etiqueta.categoria}
         >
-          {/* Tocar el nombre también selecciona el lugar (atajo para el puntero; con teclado
-              se llega a los lugares desde la búsqueda y la vista en texto de I2). */}
-          <span className="etiqueta-lugar__texto" onClick={() => seleccionar(etiqueta.id)}>
+          {/* Tocar el nombre también selecciona el lugar. Es un atajo para el puntero: la capa
+              está oculta a los lectores de pantalla y fuera del orden del tabulador, porque con
+              teclado se llega a los lugares desde la búsqueda y la vista en texto. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            className="etiqueta-lugar__texto"
+            onClick={() => seleccionar(etiqueta.id)}
+          >
             {etiqueta.nombre}
-          </span>
+          </button>
           <span className="etiqueta-lugar__linea" />
           <span className="etiqueta-lugar__punto" />
         </span>
