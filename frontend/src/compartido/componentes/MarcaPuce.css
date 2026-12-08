@@ -1,0 +1,7 @@
+/* Manual de marca 2022: la marca PUCE horizontal no baja de 5 cm de largo (≈ 190 px) y se
+   escala siempre en proporción. La altura sale sola del ancho. */
+.marca-puce {
+  display: block;
+  width: 196px;
+  height: auto;
+}

@@ -1,0 +1,396 @@
+/* Mapa a pantalla completa. El cielo es el cian institucional con transparencia sobre blanco;
+   la niebla de la escena usa el mismo tono del horizonte para que el suelo se funda con él. */
+.mapa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgb(0 160 221 / 0.22) 0%, rgb(0 160 221 / 0.07) 48%), var(--puce-blanco);
+}
+
+.mapa:focus-visible {
+  outline: 3px solid var(--color-accion);
+  outline-offset: -3px;
+}
+
+.mapa__lienzo {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.mapa__lienzo:active {
+  cursor: grabbing;
+}
+
+/* ---------- Etiquetas de lugares (línea guía hasta el techo) ---------- */
+/* Una sola capa para todas: el proyector de la escena mueve cada etiqueta con «transform». */
+.mapa__etiquetas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+
+.etiqueta-lugar {
+  --color-categoria: var(--categoria-edificio);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% -100%;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease-out,
+    visibility 0s 0.2s;
+}
+
+.etiqueta-lugar[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease-out;
+}
+
+/* Tocar el nombre selecciona el lugar */
+.etiqueta-lugar[data-visible] .etiqueta-lugar__texto {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Lugar seleccionado: rótulo en el azul de acción, más grande y por encima de los demás */
+.etiqueta-lugar--seleccionada {
+  z-index: 1;
+}
+
+.etiqueta-lugar--seleccionada .etiqueta-lugar__texto {
+  padding: 7px 14px 7px 11px;
+  background: var(--color-accion);
+  color: var(--puce-blanco);
+  font-size: 14px;
+}
+
+.etiqueta-lugar--seleccionada .etiqueta-lugar__texto::before {
+  box-shadow: 0 0 0 2px var(--puce-blanco);
+}
+
+.etiqueta-lugar--seleccionada .etiqueta-lugar__linea {
+  background: var(--color-accion);
+}
+
+.etiqueta-lugar--seleccionada .etiqueta-lugar__punto {
+  width: 11px;
+  height: 11px;
+}
+
+.etiqueta-lugar[data-categoria='servicio'] {
+  --color-categoria: var(--categoria-servicio);
+}
+.etiqueta-lugar[data-categoria='comida'] {
+  --color-categoria: var(--categoria-comida);
+}
+.etiqueta-lugar[data-categoria='parqueo'] {
+  --color-categoria: var(--categoria-parqueo);
+}
+.etiqueta-lugar[data-categoria='area-verde'] {
+  --color-categoria: var(--categoria-area-verde);
+}
+
+.etiqueta-lugar__texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: var(--vidrio-fuerte);
+  box-shadow:
+    0 1px 2px rgb(11 68 120 / 0.1),
+    0 6px 16px rgb(11 68 120 / 0.12);
+  color: var(--color-texto);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etiqueta-lugar__texto::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-categoria);
+}
+
+.etiqueta-lugar__linea {
+  width: 1px;
+  height: 12px;
+  background: rgb(11 68 120 / 0.45);
+}
+
+.etiqueta-lugar--alta .etiqueta-lugar__linea {
+  height: 26px;
+}
+
+.etiqueta-lugar__punto {
+  width: 7px;
+  height: 7px;
+  margin-top: -1px;
+  border: 2px solid var(--puce-blanco);
+  border-radius: 50%;
+  background: var(--color-categoria);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+/* Viñeta muy suave en los bordes para que los paneles de vidrio se lean mejor */
+.mapa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 55%, transparent 62%, rgb(11 68 120 / 0.1) 100%);
+}
+
+/* ---------- Controles de cámara ---------- */
+.controles-camara {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 20px;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 16px;
+  background: var(--vidrio);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.controles-camara__boton {
+  position: relative;
+  width: var(--toque-minimo);
+  height: var(--toque-minimo);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-control);
+  background: transparent;
+  color: var(--color-accion);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.controles-camara__boton:hover:not(:disabled) {
+  background: var(--azul-a07);
+}
+
+.controles-camara__boton:active:not(:disabled) {
+  background: var(--azul-a16);
+}
+
+.controles-camara__boton:disabled {
+  color: var(--color-texto-2);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.controles-camara__separador {
+  height: 1px;
+  margin: 2px 8px;
+  background: var(--azul-a10);
+}
+
+/* Nombre del botón: visible al pasar el cursor o con el teclado */
+.controles-camara__etiqueta {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  translate: 4px -50%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-superficie-oscura);
+  color: var(--puce-blanco);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    translate 0.15s;
+}
+
+.controles-camara__boton:hover:not(:disabled) .controles-camara__etiqueta,
+.controles-camara__boton:focus-visible .controles-camara__etiqueta {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* ---------- Ayuda de gestos ---------- */
+.ayuda-gestos {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: var(--vidrio);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--color-texto-2);
+  font-size: 13px;
+  animation: aparecer 0.3s ease-out both;
+}
+
+.ayuda-gestos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ayuda-gestos strong {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.ayuda-gestos__cerrar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-texto-2);
+  cursor: pointer;
+}
+
+.ayuda-gestos__cerrar:hover {
+  background: var(--azul-a07);
+  color: var(--color-accion);
+}
+
+/* ---------- Carga y problemas ---------- */
+.aviso-mapa {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(340px, calc(100% - 40px));
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  border-radius: var(--radio-panel);
+  background: var(--vidrio-fuerte);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: blur(18px);
+  text-align: left;
+}
+
+.aviso-mapa p {
+  margin: 0;
+}
+
+.aviso-mapa__titulo {
+  color: var(--color-texto);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.aviso-mapa__detalle {
+  color: var(--color-texto-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso-mapa__barra {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--azul-a10);
+}
+
+.aviso-mapa__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accion);
+  transition: width 0.2s ease-out;
+}
+
+.aviso-mapa--problema {
+  border-left: 4px solid var(--color-aviso);
+}
+
+.aviso-mapa .boton-primario {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* ---------- Con una ficha abierta ---------- */
+/* La ayuda de gestos quedaría debajo del panel; ya cumplió su papel. */
+.app:has(.panel-ficha) .ayuda-gestos {
+  display: none;
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 720px) {
+  .controles-camara {
+    right: 12px;
+    top: auto;
+    bottom: 88px;
+    translate: none;
+  }
+
+  /* La hoja de la ficha ocupa la parte de abajo: los gestos siguen funcionando. */
+  .app:has(.panel-ficha) .controles-camara {
+    display: none;
+  }
+
+  .ayuda-gestos {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    justify-content: space-between;
+    border-radius: 16px;
+  }
+}
+
+/* En pantallas táctiles los botones crecen y las etiquetas flotantes no se usan */
+@media (pointer: coarse) {
+  .controles-camara__boton {
+    width: 48px;
+    height: 48px;
+  }
+
+  .controles-camara__etiqueta {
+    display: none;
+  }
+}
