@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useGLTF, type CameraControlsImpl } from '@react-three/drei'
 import { Icono } from '@/compartido/componentes/Icono'
 import { LimiteError } from '@/compartido/componentes/LimiteError'
 import { useConsultaMedios } from '@/compartido/hooks/useConsultaMedios'
+import { useRecorrido } from '@/estado/recorrido'
 import { AvisoMapa, CargaMapa, RecuperandoMapa } from './AvisosMapa'
 import { AyudaGestos } from './AyudaGestos'
 import { MODELO_CAMPUS_URL, moverConTeclado } from './camara'
 import { ControlesCamara } from './ControlesCamara'
 import { EscenaCampus } from './EscenaCampus'
 import './mapa.css'
+
+// PRUEBA: el modo personaje se descarga solo al entrar.
+const ControlesRecorrido = lazy(() =>
+  import('@/features/recorrido').then((modulo) => ({ default: modulo.ControlesRecorrido })),
+)
 
 function navegadorTieneWebGL(): boolean {
   try {
@@ -30,6 +36,7 @@ export function MapaCampus() {
   const [contexto, setContexto] = useState<'activo' | 'recuperando' | 'detenido'>('activo')
   const esPantallaAngosta = useConsultaMedios('(max-width: 720px)')
   const esTactil = useConsultaMedios('(pointer: coarse)')
+  const recorrido = useRecorrido((estado) => estado.activo)
 
   const ocultarAyuda = useCallback(() => setAyudaVisible(false), [])
 
@@ -62,7 +69,7 @@ export function MapaCampus() {
   }, [recargarEscena])
 
   const alPresionarTecla = (evento: KeyboardEvent<HTMLElement>) => {
-    if (!controles || evento.target !== evento.currentTarget) return
+    if (!controles || recorrido || evento.target !== evento.currentTarget) return
     if (moverConTeclado(controles, evento.key, evento.shiftKey)) {
       evento.preventDefault()
       ocultarAyuda()
@@ -92,6 +99,7 @@ export function MapaCampus() {
       aria-describedby="mapa-teclado"
       aria-busy={!controles}
       tabIndex={0}
+      data-recorrido={recorrido || undefined}
       onKeyDown={alPresionarTecla}
       // La rueda no dispara «controlstart» en camera-controls; se escucha aquí.
       onWheel={ayudaVisible ? ocultarAyuda : undefined}
@@ -136,6 +144,11 @@ export function MapaCampus() {
       </LimiteError>
 
       <ControlesCamara controles={controles} />
+      {recorrido && controles && (
+        <Suspense fallback={null}>
+          <ControlesRecorrido />
+        </Suspense>
+      )}
       {controles && ayudaVisible && <AyudaGestos esTactil={esTactil} alCerrar={ocultarAyuda} />}
     </section>
   )

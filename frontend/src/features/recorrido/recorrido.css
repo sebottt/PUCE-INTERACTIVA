@@ -1,0 +1,96 @@
+/* PRUEBA: modo personaje. Primero teléfono; en computadora no hay joystick. */
+
+.recorrido-barra {
+  position: absolute;
+  z-index: 3;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+
+.recorrido-barra__boton {
+  min-height: var(--toque-minimo);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-accion);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgb(11 68 120 / 0.16);
+}
+
+.recorrido-barra__boton:active {
+  background: var(--azul-a16);
+}
+
+.joystick {
+  position: absolute;
+  z-index: 3;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: rgb(11 68 120 / 0.28);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.joystick__perilla {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--puce-blanco);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.recorrido-ayuda {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  bottom: 20px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--color-superficie-oscura);
+  color: var(--puce-blanco);
+  font-size: 13px;
+}
+
+.recorrido-ayuda kbd {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.16);
+  font: inherit;
+  font-weight: 700;
+}
+
+/* Mientras se camina, los controles del mapa y los nombres flotantes estorban. */
+.mapa[data-recorrido] .controles-camara,
+.mapa[data-recorrido] .ayuda-gestos {
+  display: none;
+}
+
+/* Con la barra a la derecha y el joystick a la izquierda, en teléfono los botones van apilados. */
+@media (max-width: 720px) {
+  .recorrido-barra {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .recorrido-ayuda {
+    display: none;
+  }
+}

@@ -6,6 +6,7 @@ import { LUGARES } from '@/datos/lugares'
 import type { Lugar } from '@/tipos/contenido'
 import { useIntro } from '@/estado/intro'
 import { usePanel } from '@/estado/panel'
+import { useRecorrido } from '@/estado/recorrido'
 import { useSeleccion } from '@/estado/seleccion'
 import { nivelDeDetalle } from './camara'
 import {
@@ -88,7 +89,8 @@ export function ProyectorEtiquetas({
     const distancia = (controls as CameraControlsImpl | null)?.distance
     if (distancia === undefined) return
     // Mientras los edificios crecen, los nombres esperan; al terminar aparecen con su fundido.
-    if (useIntro.getState().activa) {
+    // Con el personaje, a ras de suelo, los nombres taparían el camino.
+    if (useIntro.getState().activa || useRecorrido.getState().activo) {
       for (const nodo of nodos.values()) mostrarEtiqueta(nodo, undefined)
       return
     }

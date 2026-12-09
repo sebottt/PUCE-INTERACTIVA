@@ -1,13 +1,19 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Canvas, type RootState } from '@react-three/fiber'
 import { CameraControls, type CameraControlsImpl } from '@react-three/drei'
 import type { WebGLRenderer } from 'three'
+import { useRecorrido } from '@/estado/recorrido'
 import { configurarControles, encuadrarCampus } from './camara'
 import { DesplazamientoVista } from './DesplazamientoVista'
 import { CapaEtiquetas, type Etiqueta, type NodosEtiquetas } from './EtiquetasLugares'
 import { CIELO, PALETA } from './materiales'
 import { ModeloCampus, type CajasCampus } from './ModeloCampus'
 import { PinSeleccion } from './PinSeleccion'
+
+// PRUEBA: la escena del personaje se descarga solo al entrar al modo.
+const EscenaRecorrido = lazy(() =>
+  import('@/features/recorrido').then((modulo) => ({ default: modulo.EscenaRecorrido })),
+)
 
 type Props = {
   esPantallaAngosta: boolean
@@ -27,6 +33,7 @@ export function EscenaCampus({
   const rendererRef = useRef<WebGLRenderer | null>(null)
   const redibujar = useRef<(() => void) | null>(null)
   const [nodosEtiquetas] = useState<NodosEtiquetas>(() => new Map())
+  const recorrido = useRecorrido((estado) => estado.activo)
   const [etiquetas, setEtiquetas] = useState<Etiqueta[]>([])
   const desconectarLienzo = useRef<(() => void) | null>(null)
 
@@ -124,6 +131,11 @@ export function EscenaCampus({
           />
         </Suspense>
         <PinSeleccion etiquetas={etiquetas} />
+        {recorrido && (
+          <Suspense fallback={null}>
+            <EscenaRecorrido />
+          </Suspense>
+        )}
       </Canvas>
       <CapaEtiquetas etiquetas={etiquetas} nodos={nodosEtiquetas} />
     </>
