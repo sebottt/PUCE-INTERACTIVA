@@ -1,6 +1,7 @@
 import type { CameraControlsImpl } from '@react-three/drei'
 import { Icono, type NombreIcono } from '@/compartido/componentes/Icono'
 import { useIntro } from '@/estado/intro'
+import { useRecorrido } from '@/estado/recorrido'
 import { PASOS, restablecerVista } from './camara'
 
 type Accion = {
@@ -47,6 +48,17 @@ const ENSAYO: Accion[] =
         },
       ]
     : []
+// PRUEBA: recorrer el campus con el personaje. Decidir si se queda tras probarlo.
+const PERSONAJE: Accion[] = [
+  {
+    etiqueta: 'Recorrer con personaje (prueba)',
+    icono: 'persona',
+    ejecutar: () => {
+      if (!useIntro.getState().activa) useRecorrido.getState().entrar()
+    },
+  },
+]
+
 type Props = { controles: CameraControlsImpl | null }
 
 /** Botones de cámara (RF-02, RF-03). Quedan desactivados hasta que el mapa termina de cargar. */
@@ -78,6 +90,8 @@ export function ControlesCamara({ controles }: Props) {
       <span className="controles-camara__separador" aria-hidden="true" />
       {VISTA.map(boton)}
       {ENSAYO.map(boton)}
+      <span className="controles-camara__separador" aria-hidden="true" />
+      {PERSONAJE.map(boton)}
     </div>
   )
 }

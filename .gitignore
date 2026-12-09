@@ -28,3 +28,8 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 *.log
+
+# Herramientas de IA: skills y configuración local de cada persona
+.agents/
+.claude/
+skills-lock.json
