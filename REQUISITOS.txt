@@ -1,0 +1,56 @@
+PUCE INTERACTIVA - REQUISITOS DEL PROYECTO
+==========================================
+
+Antes de empezar hace falta tener instalado Node.js 26 (trae npm). Se comprueba con:
+
+    node --version
+
+
+INSTALAR TODO CON UN SOLO COMANDO
+---------------------------------
+
+Con el repositorio ya clonado, abrir la terminal de VS Code en la carpeta principal
+(PUCE-INTERACTIVA) y ejecutar:
+
+    npm install --prefix frontend
+
+Eso instala todas las dependencias de la lista de abajo, con las versiones exactas que usa el
+equipo, en la carpeta frontend\node_modules. No hace falta instalar Vite, React ni nada por
+separado.
+
+Despues, para abrir la pagina:
+
+    cd frontend
+    npm run dev
+
+y entrar a http://localhost:5173
+
+
+QUE SE INSTALA
+--------------
+
+La lista oficial esta en frontend\package.json y las versiones exactas en
+frontend\package-lock.json. Si este archivo y esos dos no coinciden, mandan esos dos.
+
+Para que funcione la pagina:
+- react y react-dom 19 ........ interfaz
+- react-router-dom 7 .......... rutas de la pagina (fichas, lista)
+- three 0.187 ................. motor 3D
+- @react-three/fiber 9 ........ three.js dentro de React
+- @react-three/drei 10 ........ utilidades 3D (camara, carga del modelo)
+- zustand 5 ................... estado compartido
+
+Para desarrollar:
+- vite 8 y @vitejs/plugin-react ...... servidor de desarrollo y compilacion
+- typescript 6 ....................... tipos
+- vitest 5, jsdom, @testing-library .. pruebas
+- eslint 10 y sus complementos ....... revision del codigo
+- prettier 3 ......................... formato del codigo
+- @types/* ........................... tipos de node, react y three
+
+
+BACKEND
+-------
+
+El backend (Django y PostgreSQL) todavia no tiene codigo. Cuando lo tenga, sus dependencias de
+Python iran en backend\requirements.txt.
