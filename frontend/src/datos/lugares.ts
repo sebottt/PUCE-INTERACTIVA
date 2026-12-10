@@ -137,13 +137,6 @@ export const LUGARES: Lugar[] = [
     categoria: 'parqueo',
     importancia: 2,
   },
-  {
-    id: 'Plaza_Academica',
-    nombre: 'Palmario',
-    categoria: 'area-verde',
-    importancia: 1,
-    descripcion: 'Zona Recreativa, Descanso, Estudio',
-  },
   { id: 'Cancha_Futbol', nombre: 'Cancha de fútbol', categoria: 'area-verde', importancia: 2 },
   { id: 'EDIF_07', nombre: 'Bar', categoria: 'comida', importancia: 3 },
   { id: 'EDIF_10', nombre: 'Polideportivo', categoria: 'edificio', importancia: 3 },
