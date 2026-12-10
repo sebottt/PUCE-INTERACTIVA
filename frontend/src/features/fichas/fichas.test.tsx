@@ -50,16 +50,16 @@ describe('Ficha de un lugar', () => {
   })
 
   it('las flechas recorren las pestañas', async () => {
-    const usuario = abrir('/lugar/edificio-5')
+    const usuario = abrir('/lugar/centro-medico-biblioteca')
     await usuario.click(screen.getByRole('tab', { name: 'Información' }))
     await usuario.keyboard('{ArrowRight}{ArrowRight}')
     expect(screen.getByRole('tab', { name: 'Trámites (2)' })).toHaveFocus()
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Certificado de notas')
   })
 
-  it('dice cuando aún no hay información', () => {
-    abrir('/lugar/edificio-6')
-    expect(screen.getByText('Todavía no hay información publicada de este lugar.')).toBeVisible()
+  it('muestra la descripción del lugar', () => {
+    abrir('/lugar/emilio-lorenzo-stehle-consultorio-juridico-gratuito-s-tomas-moro')
+    expect(screen.getByText('Edificio Alfa y Omega')).toBeVisible()
   })
 
   it('una dirección que no existe se explica', () => {
@@ -98,10 +98,9 @@ describe('Ficha de un servicio', () => {
   it('dice dónde se atiende y qué trámites tiene', () => {
     abrir('/servicio/secretaria-academica')
     const donde = screen.getByText('Dónde').nextElementSibling as HTMLElement
-    expect(within(donde).getByRole('link', { name: 'Edificio 5' })).toHaveAttribute(
-      'href',
-      '/lugar/edificio-5',
-    )
+    expect(
+      within(donde).getByRole('link', { name: 'Centro M\u00e9dico // Biblioteca' }),
+    ).toHaveAttribute('href', '/lugar/centro-medico-biblioteca')
     expect(screen.getByRole('heading', { name: 'Trámites (2)' })).toBeInTheDocument()
   })
 })
@@ -122,7 +121,7 @@ describe('Vista en texto', () => {
     const fila = screen.getByRole('link', { name: /Aulario 2/ })
     expect(within(fila).getByText(/^(Abierto|Cerrado)$/)).toBeInTheDocument()
     // Sin horario publicado no se inventa un estado.
-    const sinHorario = screen.getByRole('link', { name: /Edificio 6/ })
+    const sinHorario = screen.getByRole('link', { name: /Emilio Lorenzo Stehle/ })
     expect(within(sinHorario).queryByText(/^(Abierto|Cerrado)$/)).not.toBeInTheDocument()
   })
 
