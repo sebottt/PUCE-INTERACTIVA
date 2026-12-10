@@ -6,7 +6,7 @@ import { entrada } from './entrada'
 import './recorrido.css'
 
 /** Hasta dónde se aleja la perilla del centro, en píxeles. */
-const RADIO = 44
+const RADIO = 36
 
 /**
  * Joystick para el pulgar izquierdo. Captura su propio dedo, así que el otro puede girar la vista
