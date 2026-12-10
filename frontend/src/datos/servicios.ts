@@ -42,7 +42,7 @@ export const SERVICIOS: Servicio[] = [
     nombre: 'Cafetería',
     descripcion: 'Desayunos, almuerzos y refrigerios.',
     lugarId: 'CAFETERIA_TERRAZA',
-    horario: { dias: [1, 2, 3, 4, 5], abre: '07:00', cierra: '19:00' },
+    horario: { dias: [1, 2, 3, 4, 5], abre: '07:00', cierra: '22:00' },
     ejemplo: true,
   },
   {
@@ -50,7 +50,7 @@ export const SERVICIOS: Servicio[] = [
     nombre: 'Coworking estudiantil',
     descripcion: 'Mesas de trabajo, enchufes e internet para estudiar en grupo o emprender.',
     lugarId: 'COWORKING',
-    horario: { dias: [1, 2, 3, 4, 5], abre: '07:00', cierra: '21:00' },
+    horario: { dias: [1, 2, 3, 4, 5], abre: '07:00', cierra: '22:00' },
     ejemplo: true,
   },
 ]
