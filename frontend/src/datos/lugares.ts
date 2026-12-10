@@ -57,7 +57,8 @@ export const LUGARES: Lugar[] = [
     categoria: 'edificio',
     importancia: 1,
     funcion: 'Auditorio',
-    descripcion: 'Auditorio para ceremonias, conferencias y eventos institucionales. Laboratorio Bioquímica | Biología | Microbiología',
+    descripcion:
+      'Auditorio para ceremonias, conferencias y eventos institucionales. Laboratorio Bioquímica | Biología | Microbiología',
     ejemplo: true,
   },
   {
@@ -66,7 +67,8 @@ export const LUGARES: Lugar[] = [
     categoria: 'edificio',
     importancia: 1,
     funcion: 'Atención académica',
-    descripcion: 'Aquí atiende la secretaría académica: matrículas, certificados y constancias. // Acceso a la biblioteca de la PUCESD',
+    descripcion:
+      'Aquí atiende la secretaría académica: matrículas, certificados y constancias. // Acceso a la biblioteca de la PUCESD',
     horario: OFICINA,
     ejemplo: true,
   },
@@ -90,20 +92,20 @@ export const LUGARES: Lugar[] = [
     horario: OFICINA,
     ejemplo: true,
   },
-  { 
-    id: 'EDIF_06', 
-    nombre: 'Emilio Lorenzo Stehle // Consultorio Jurídico Gratuito S. Tómas Moro ', 
-    categoria: 'edificio', 
+  {
+    id: 'EDIF_06',
+    nombre: 'Emilio Lorenzo Stehle // Consultorio Jurídico Gratuito S. Tómas Moro ',
+    categoria: 'edificio',
     importancia: 2,
-    descripcion: 'Edificio Alfa y Omega' 
+    descripcion: 'Edificio Alfa y Omega',
   },
   { id: 'EDIF_08', nombre: 'Edificio 8', categoria: 'edificio', importancia: 2 },
-  { 
+  {
     id: 'EDIF_15',
-    nombre: 'Clara de Asís', 
-    categoria: 'edificio', 
+    nombre: 'Clara de Asís',
+    categoria: 'edificio',
     importancia: 2,
-    descripcion: 'Laboratorios de computo //Ayuda con el portas' 
+    descripcion: 'Laboratorios de computo //Ayuda con el portas',
   },
   { id: 'EDIF_16', nombre: 'Edificio 16', categoria: 'edificio', importancia: 2 },
   {

@@ -24,7 +24,10 @@ describe('buscar', () => {
   })
 
   it('encuentra mientras se escribe', () => {
-    expect(titulos(buscar('aulari').lugares)).toEqual(['Aulario 1', 'Aulario 2'])
+    expect(titulos(buscar('aulari').lugares)).toEqual([
+      'Aulario 1 // Sala de audiencias',
+      'Aulario 2',
+    ])
   })
 
   it('el nombre pesa más que la descripción', () => {
@@ -36,7 +39,7 @@ describe('buscar', () => {
   })
 
   it('un número busca ese número y no otro', () => {
-    expect(titulos(buscar('edificio 5').lugares)).toEqual(['Edificio 5'])
+    expect(titulos(buscar('edificio 12').lugares)).toEqual(['Edificio 12'])
   })
 
   it('sin coincidencias no devuelve nada', () => {
@@ -48,11 +51,13 @@ describe('buscar', () => {
   it('si ningún lugar coincide, dice dónde están los servicios y trámites encontrados', () => {
     const { lugares, lugaresRelacionados } = buscar('notas')
     expect(lugares).toEqual([])
-    expect(titulos(lugaresRelacionados)).toEqual(['Edificio 5'])
+    expect(titulos(lugaresRelacionados)).toEqual(['Centro M\u00e9dico // Biblioteca'])
   })
 
   it('lleva cada resultado a su ficha', () => {
-    expect(buscar('aula magna').lugares[0].ruta).toBe('/lugar/aula-magna')
+    expect(buscar('aula magna').lugares[0].ruta).toBe(
+      '/lugar/aula-magna-fernando-rielo-laboratorios',
+    )
     expect(buscar('reservar').tramites[0].ruta).toBe('/tramite/reserva-simulacion')
   })
 })

@@ -53,7 +53,9 @@ describe('App', () => {
     montar()
     act(() => useSeleccion.getState().seleccionar('EDIF_03'))
     expect(screen.getByTestId('ubicacion')).toHaveTextContent('/lugar/aula-magna')
-    expect(screen.getByRole('heading', { level: 2, name: 'Aula magna' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Aula magna Fernando Rielo/ }),
+    ).toBeInTheDocument()
 
     act(() => useSeleccion.getState().seleccionar(null))
     expect(screen.getByTestId('ubicacion')).toHaveTextContent(/^\/$/)
