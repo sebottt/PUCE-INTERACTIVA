@@ -69,7 +69,15 @@
   }
 
   .app__busqueda {
+    /* Mantiene la fila bajo la marca y el buscador anclado a la izquierda. */
     flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app__busqueda .buscador {
+    /* Reduce el ancho desde el mismo borde, dejando sitio al control de lista. */
+    flex: 0 1 260px;
+    width: min(260px, calc(100vw - 80px));
   }
 
   .app__lista {
