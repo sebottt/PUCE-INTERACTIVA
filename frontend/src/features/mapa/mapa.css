@@ -1,5 +1,5 @@
-/* Mapa a pantalla completa. El cielo es el cian institucional con transparencia sobre blanco;
-   la niebla de la escena usa el mismo tono del horizonte para que el suelo se funda con él. */
+/* Mapa a pantalla completa. Detrás del campus solo está este fondo: el cian institucional con
+   transparencia sobre blanco. */
 .mapa {
   position: absolute;
   inset: 0;

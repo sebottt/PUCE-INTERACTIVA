@@ -2,7 +2,6 @@ import { useLayoutEffect, useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Box3, Mesh, MeshStandardMaterial, Object3D } from 'three'
 import { MODELO_CAMPUS_URL, NUCLEO_ACADEMICO } from './camara'
-import { BosqueEntorno } from './BosqueEntorno'
 import { CrecimientoEdificios } from './CrecimientoEdificios'
 import { ProyectorEtiquetas, type Etiqueta, type NodosEtiquetas } from './EtiquetasLugares'
 import { MATERIALES_CAMPUS } from './materiales'
@@ -10,9 +9,19 @@ import { SeleccionLugares } from './SeleccionLugares'
 
 export type CajasCampus = { nucleo: Box3; terreno: Box3 }
 
+/**
+ * Objetos del modelo que no son parte del campus: el plano verde de 8 km que hacía de terreno
+ * alrededor. Sin ellos el mapa muestra solo el lote, sobre el fondo de la página.
+ */
+const FUERA_DEL_MAPA = ['Fondo']
+
+function quitarEntorno(escena: Object3D) {
+  for (const nombre of FUERA_DEL_MAPA) escena.getObjectByName(nombre)?.removeFromParent()
+}
+
 /** Objetos que reciben sombra pero no la proyectan (suelos y superficies planas). */
 const SOLO_RECIBEN_SOMBRA =
-  /^(Fondo|Lote_Campus|Terreno_Relieve|Verde_|Plaza_|Calle_|Via_|Parqueadero_|Estacionamiento_|Acera_|Cancha_|Camino_|Bordillos_)/
+  /^(Lote_Campus|Terreno_Relieve|Verde_|Plaza_|Calle_|Via_|Parqueadero_|Estacionamiento_|Acera_|Cancha_|Camino_|Bordillos_)/
 
 function aplicarPaleta(escena: Object3D) {
   const ajustados = new Set<string>()
@@ -60,6 +69,7 @@ type Props = {
 export function ModeloCampus({ alCargar, nodosEtiquetas, alUbicarEtiquetas }: Props) {
   const { scene } = useGLTF(MODELO_CAMPUS_URL)
   const cajas = useMemo(() => {
+    quitarEntorno(scene)
     aplicarPaleta(scene)
     return medirCampus(scene)
   }, [scene])
@@ -71,7 +81,6 @@ export function ModeloCampus({ alCargar, nodosEtiquetas, alUbicarEtiquetas }: Pr
   return (
     <>
       <primitive object={scene} />
-      <BosqueEntorno escena={scene} terreno={cajas.terreno} />
       <ProyectorEtiquetas escena={scene} nodos={nodosEtiquetas} alUbicar={alUbicarEtiquetas} />
       <SeleccionLugares escena={scene} />
       <CrecimientoEdificios escena={scene} nucleo={cajas.nucleo} />

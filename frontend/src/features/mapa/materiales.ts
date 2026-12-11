@@ -49,10 +49,9 @@ export function mezclar(hex: string, con: string, fuerza: number): string {
   return `#${resultado.toString(16).padStart(6, '0')}`
 }
 
-/** Cielo y horizonte: el cian institucional muy suave. La niebla usa el color del horizonte. */
+/** Cielo: el cian institucional muy suave. Tiñe la luz que llega desde arriba. */
 export const CIELO = {
   alto: tinte(PALETA.cian, 0.22),
-  horizonte: tinte(PALETA.cian, 0.07),
 }
 
 type AjusteMaterial = { color: string; opacidad?: number }
@@ -79,7 +78,6 @@ export const MATERIALES_CAMPUS: Record<string, AjusteMaterial> = {
   M_Calle: { color: tinte(PALETA.azulOscuro, 0.2) },
   M_LineaBlanca: { color: PALETA.blanco },
   M_Terraza: { color: tinte(PALETA.ambar, 0.18) },
-  M_Fondo: { color: tinte(PALETA.verde, 0.12) },
   M_Terreno: { color: tinte(PALETA.verde, 0.16) },
 
   // Vegetación y deporte: verde de énfasis
