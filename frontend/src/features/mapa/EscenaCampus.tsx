@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Canvas, type RootState } from '@react-three/fiber'
 import { CameraControls, type CameraControlsImpl } from '@react-three/drei'
-import type { WebGLRenderer } from 'three'
+import { Fog, type WebGLRenderer } from 'three'
 import { useRecorrido } from '@/estado/recorrido'
 import { configurarControles, encuadrarCampus } from './camara'
 import { DesplazamientoVista } from './DesplazamientoVista'
@@ -54,12 +54,14 @@ export function EscenaCampus({
   // la vista de la persona no se reinicia sola.
   const [encuadreAngosto] = useState(esPantallaAngosta)
 
-  const alCrearLienzo = useCallback(({ gl, invalidate }: RootState) => {
+  const alCrearLienzo = useCallback(({ gl, invalidate, scene }: RootState) => {
     rendererRef.current = gl
     redibujar.current = invalidate
     // La luz y el campus no se mueven: las sombras se calculan una vez al cargar el modelo
     // y no en cada cuadro. Desplazar el mapa cuesta la mitad de trabajo a la GPU.
     gl.shadowMap.autoUpdate = false
+    // La niebla funde el bosque lejano con el cielo: el campus sigue más allá de los bordes.
+    scene.fog = new Fog(CIELO.horizonte, 480, 1350)
 
     const lienzo = gl.domElement
     const perder = (evento: Event) => {
@@ -105,8 +107,6 @@ export function EscenaCampus({
         onCreated={alCrearLienzo}
         aria-hidden="true"
       >
-        {/* La niebla funde el bosque lejano con el cielo: el campus sigue más allá de los bordes. */}
-        <fog attach="fog" args={[CIELO.horizonte, 480, 1350]} />
         {/* En three.js la luz difusa se divide entre π: con estas intensidades una superficie
           horizontal al sol queda casi exacta (≈ 1,0) y el color se ve tal cual la paleta. */}
         <hemisphereLight args={[PALETA.blanco, CIELO.alto, 1.7]} />
