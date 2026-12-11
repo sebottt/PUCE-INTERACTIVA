@@ -1,0 +1,33 @@
+/* PRUEBA: botón del personaje que se arrastra al mapa, como el muñequito de Google Maps. */
+
+/* El navegador no debe desplazar la página ni hacer zoom mientras se arrastra con el dedo. */
+.boton-personaje {
+  touch-action: none;
+}
+
+/* La personita va de pie sobre el punto de destino: su punta inferior marca dónde cae. */
+.personita-arrastre {
+  position: fixed;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--puce-blanco);
+  border-radius: 50% 50% 50% 0;
+  background: var(--puce-gris);
+  color: var(--puce-blanco);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  /* Gira la gota para que la punta quede abajo; el ícono vuelve a quedar derecho. */
+  transform: translate(-50%, calc(-100% - 6px)) rotate(-45deg);
+  transition: background-color 0.12s;
+}
+
+.personita-arrastre svg {
+  transform: rotate(45deg);
+}
+
+.personita-arrastre[data-valido] {
+  background: var(--puce-cian);
+}

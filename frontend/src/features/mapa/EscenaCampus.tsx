@@ -14,6 +14,9 @@ import { PinSeleccion } from './PinSeleccion'
 const EscenaRecorrido = lazy(() =>
   import('@/features/recorrido').then((modulo) => ({ default: modulo.EscenaRecorrido })),
 )
+const MarcadorPartida = lazy(() =>
+  import('@/features/recorrido').then((modulo) => ({ default: modulo.MarcadorPartida })),
+)
 
 type Props = {
   esPantallaAngosta: boolean
@@ -34,6 +37,7 @@ export function EscenaCampus({
   const redibujar = useRef<(() => void) | null>(null)
   const [nodosEtiquetas] = useState<NodosEtiquetas>(() => new Map())
   const recorrido = useRecorrido((estado) => estado.activo)
+  const arrastraPersonaje = useRecorrido((estado) => estado.arrastre !== null)
   const [etiquetas, setEtiquetas] = useState<Etiqueta[]>([])
   const desconectarLienzo = useRef<(() => void) | null>(null)
 
@@ -101,8 +105,6 @@ export function EscenaCampus({
         onCreated={alCrearLienzo}
         aria-hidden="true"
       >
-        {/* La niebla funde el bosque lejano con el cielo: el campus sigue más allá de los bordes. */}
-        <fog attach="fog" args={[CIELO.horizonte, 480, 1350]} />
         {/* En three.js la luz difusa se divide entre π: con estas intensidades una superficie
           horizontal al sol queda casi exacta (≈ 1,0) y el color se ve tal cual la paleta. */}
         <hemisphereLight args={[PALETA.blanco, CIELO.alto, 1.7]} />
@@ -134,6 +136,11 @@ export function EscenaCampus({
         {recorrido && (
           <Suspense fallback={null}>
             <EscenaRecorrido />
+          </Suspense>
+        )}
+        {arrastraPersonaje && (
+          <Suspense fallback={null}>
+            <MarcadorPartida />
           </Suspense>
         )}
       </Canvas>
