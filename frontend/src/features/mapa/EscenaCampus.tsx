@@ -105,6 +105,8 @@ export function EscenaCampus({
         onCreated={alCrearLienzo}
         aria-hidden="true"
       >
+        {/* La niebla funde el bosque lejano con el cielo: el campus sigue más allá de los bordes. */}
+        <fog attach="fog" args={[CIELO.horizonte, 480, 1350]} />
         {/* En three.js la luz difusa se divide entre π: con estas intensidades una superficie
           horizontal al sol queda casi exacta (≈ 1,0) y el color se ve tal cual la paleta. */}
         <hemisphereLight args={[PALETA.blanco, CIELO.alto, 1.7]} />
