@@ -10,7 +10,7 @@ import {
   type PerspectiveCamera,
 } from 'three'
 import type { CameraControlsImpl } from '@react-three/drei'
-import type { VistaRecorrido } from '@/estado/recorrido'
+import type { Partida, VistaRecorrido } from '@/estado/recorrido'
 import { PALETA } from '@/features/mapa/materiales'
 import { CAMARAS, direccionMirada, limitarInclinacion, posicionTercera } from './camaraRecorrido'
 import { entrada, leerEntrada } from './entrada'
@@ -19,7 +19,11 @@ import { CUERPO, acercarAngulo, avanzar, direccionMundo } from './movimiento'
 import type { Personaje } from './personaje'
 
 /** Punto de partida: en la calle del oeste, frente al pórtico de ingreso y los torniquetes. */
-export const INICIO = { x: -284, z: -36, giro: Math.PI / 2, inclinacion: MathUtils.degToRad(12) }
+export const INICIO: Partida = { x: -284, z: -36, giro: Math.PI / 2 }
+/** Inclinación de la cámara al aparecer: mira un poco hacia abajo. */
+const INCLINACION_INICIAL = MathUtils.degToRad(12)
+/** Sin altura conocida, se busca el suelo más alto bajo este nivel (deja fuera los techos). */
+const ALTURA_BUSQUEDA = 5
 /** Segundos que tarda la cámara en bajar desde la vista del mapa hasta el personaje. */
 const BAJADA = 1.4
 
@@ -68,9 +72,9 @@ export class ControladorRecorrido {
   private readonly personaje: Personaje
   private readonly sinMovimiento: boolean
   private readonly pies: Vector3
-  private giro = INICIO.giro
-  private inclinacion = INICIO.inclinacion
-  private rumbo = INICIO.giro
+  private giro: number
+  private inclinacion = INCLINACION_INICIAL
+  private rumbo: number
   private velocidad = 0
   private readonly direccion = new Vector3()
   /** Avance de la bajada inicial de la cámara, de 0 a 1. */
@@ -84,12 +88,21 @@ export class ControladorRecorrido {
   private readonly rig = { posicion: new Vector3(), objetivo: new Vector3() }
   private readonly giroFinal = new Quaternion()
 
-  constructor(indice: IndiceColisiones, personaje: Personaje, sinMovimiento: boolean) {
+  constructor(
+    indice: IndiceColisiones,
+    personaje: Personaje,
+    sinMovimiento: boolean,
+    partida: Partida = INICIO,
+  ) {
     this.indice = indice
     this.personaje = personaje
     this.sinMovimiento = sinMovimiento
     this.bajada = sinMovimiento ? 1 : 0
-    this.pies = new Vector3(INICIO.x, indice.suelo(INICIO.x, INICIO.z, 5) ?? 0, INICIO.z)
+    this.giro = partida.giro
+    this.rumbo = partida.giro
+    const { x, y, z } = partida
+    const suelo = indice.suelo(x, z, y === undefined ? ALTURA_BUSQUEDA : y + CUERPO.paso)
+    this.pies = indice.limitar(new Vector3(x, suelo ?? y ?? 0, z))
     this.sombra = new Mesh(
       new CircleGeometry(0.45, 24),
       new MeshBasicMaterial({
@@ -123,6 +136,12 @@ export class ControladorRecorrido {
     this.sombra.position.set(pies.x, pies.y + 0.03, pies.z)
 
     this.colocarCamara(vista, camara, dt)
+  }
+
+  /** Dónde está y hacia dónde mira: al volver a entrar, aparece ahí mismo. */
+  posicion(): Partida {
+    const { x, y, z } = this.pies
+    return { x, y, z, giro: this.giro }
   }
 
   /** Al salir: el personaje queda quieto y la sombra libera su memoria en la GPU. */

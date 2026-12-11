@@ -30,7 +30,12 @@ export function EscenaRecorrido() {
   const indice = useMemo(() => crearIndice(campus), [campus])
   const controlador = useMemo(
     () =>
-      new ControladorRecorrido(indice, new Personaje(modelo, animations), prefiereSinMovimiento()),
+      new ControladorRecorrido(
+        indice,
+        new Personaje(modelo, animations),
+        prefiereSinMovimiento(),
+        useRecorrido.getState().partida ?? undefined,
+      ),
     [indice, modelo, animations],
   )
 
@@ -51,7 +56,14 @@ export function EscenaRecorrido() {
     }
   }, [controlador, camara, controles, esTactil, setFrameloop, setDpr, dprInicial])
 
-  useLayoutEffect(() => () => controlador.detener(), [controlador])
+  // Al salir se recuerda dónde quedó: la próxima vez aparece ahí y no en el ingreso.
+  useLayoutEffect(
+    () => () => {
+      useRecorrido.getState().recordar(controlador.posicion())
+      controlador.detener()
+    },
+    [controlador],
+  )
   useFrame((_, delta) => controlador.paso(delta, vista, camara))
 
   return (
